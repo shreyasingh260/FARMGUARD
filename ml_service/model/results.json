@@ -1,0 +1,274 @@
+{
+  "timestamp": "2026-11-16T14:12:41.877286+00:00",
+  "seed": 42,
+  "libraries": {
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "dataset": {
+    "file": "farmguard_master_v2.csv",
+    "total_rows": 16872,
+    "train_rows": 11915,
+    "test_rows": 3710,
+    "districts": 560,
+    "years_span": "2009-2022",
+    "provenance": "OFFICIAL_EMPIRICAL_RECORD"
+  },
+  "splits": {
+    "strategy": "Temporal Holdout (Train <= 2018, Buffer 2019, Test >= 2020)",
+    "cross_validation": "5-Fold Leave-State-Out Spatio-Temporal CV (2015-2018)"
+  },
+  "metrics": {
+    "test_pr_auc": 0.4048,
+    "test_roc_auc": 0.7433,
+    "test_brier": 0.1562,
+    "base_rate_pr_auc": 0.2189,
+    "base_rate_brier": 0.171,
+    "conformal_coverage": 0.9321,
+    "conformal_avg_set_size": 1.72,
+    "conformal_uncertain_share": 0.7175
+  },
+  "baselines_comparison": {
+    "dummy_prevalence": {
+      "pr_auc": 0.2189,
+      "roc_auc": 0.5,
+      "brier": 0.171
+    },
+    "logistic_regression": {
+      "pr_auc": 0.4008,
+      "roc_auc": 0.7304,
+      "brier": 0.1561
+    },
+    "random_forest": {
+      "pr_auc": 0.4188,
+      "roc_auc": 0.7436,
+      "brier": 0.1521
+    },
+    "hist_gradient_boosting": {
+      "pr_auc": 0.3819,
+      "roc_auc": 0.7304,
+      "brier": 0.1539
+    },
+    "calibrated_ensemble_lr_hgb": {
+      "pr_auc": 0.4048,
+      "roc_auc": 0.7433,
+      "brier": 0.1562
+    }
+  },
+  "missingness_robustness_stress_test": [
+    {
+      "missing_rate_pct": 0,
+      "pr_auc": 0.4115,
+      "roc_auc": 0.7429,
+      "brier": 0.1568,
+      "conformal_coverage": 0.9469,
+      "avg_prediction_set_size": 1.76
+    },
+    {
+      "missing_rate_pct": 10,
+      "pr_auc": 0.3968,
+      "roc_auc": 0.7243,
+      "brier": 0.1584,
+      "conformal_coverage": 0.9509,
+      "avg_prediction_set_size": 1.77
+    },
+    {
+      "missing_rate_pct": 20,
+      "pr_auc": 0.3832,
+      "roc_auc": 0.7024,
+      "brier": 0.1598,
+      "conformal_coverage": 0.9499,
+      "avg_prediction_set_size": 1.78
+    },
+    {
+      "missing_rate_pct": 30,
+      "pr_auc": 0.3678,
+      "roc_auc": 0.6798,
+      "brier": 0.1612,
+      "conformal_coverage": 0.9515,
+      "avg_prediction_set_size": 1.8
+    },
+    {
+      "missing_rate_pct": 50,
+      "pr_auc": 0.3182,
+      "roc_auc": 0.6356,
+      "brier": 0.1656,
+      "conformal_coverage": 0.9642,
+      "avg_prediction_set_size": 1.84
+    }
+  ],
+  "features": [
+    "yield_trend_prior",
+    "yield_prev_year",
+    "yield_momentum",
+    "drought_stress_index",
+    "dry_spell_intensity",
+    "crop_Maize",
+    "crop_Rice",
+    "crop_Wheat"
+  ],
+  "per_year_breakdown": {
+    "2020": {
+      "samples": 1232,
+      "base_rate": 0.1729,
+      "pr_auc": 0.3419,
+      "roc_auc": 0.7348,
+      "brier": 0.1352,
+      "ece": 0.0676,
+      "conformal_coverage": 0.9067,
+      "avg_prediction_set_size": 1.68
+    },
+    "2021": {
+      "samples": 1234,
+      "base_rate": 0.2455,
+      "pr_auc": 0.465,
+      "roc_auc": 0.7697,
+      "brier": 0.1687,
+      "ece": 0.0918,
+      "conformal_coverage": 0.953,
+      "avg_prediction_set_size": 1.75
+    },
+    "2022": {
+      "samples": 1244,
+      "base_rate": 0.2379,
+      "pr_auc": 0.4463,
+      "roc_auc": 0.7412,
+      "brier": 0.1645,
+      "ece": 0.0764,
+      "conformal_coverage": 0.9365,
+      "avg_prediction_set_size": 1.72
+    }
+  },
+  "spatio_temporal_cv_folds": [
+    {
+      "spatial_fold": 0,
+      "samples": 992,
+      "pr_auc": 0.3462,
+      "roc_auc": 0.7227,
+      "brier": 0.1407
+    },
+    {
+      "spatial_fold": 1,
+      "samples": 1010,
+      "pr_auc": 0.2911,
+      "roc_auc": 0.6472,
+      "brier": 0.1492
+    },
+    {
+      "spatial_fold": 2,
+      "samples": 987,
+      "pr_auc": 0.3577,
+      "roc_auc": 0.6811,
+      "brier": 0.1522
+    },
+    {
+      "spatial_fold": 3,
+      "samples": 981,
+      "pr_auc": 0.3319,
+      "roc_auc": 0.5686,
+      "brier": 0.2095
+    },
+    {
+      "spatial_fold": 4,
+      "samples": 996,
+      "pr_auc": 0.385,
+      "roc_auc": 0.5753,
+      "brier": 0.219
+    }
+  ],
+  "feature_ablation_study": [
+    {
+      "ablation": "Minus yield_trend_prior",
+      "pr_auc": 0.4037,
+      "delta_pr_auc": -0.0012,
+      "roc_auc": 0.7401,
+      "delta_roc_auc": -0.0032
+    },
+    {
+      "ablation": "Minus yield_prev_year",
+      "pr_auc": 0.4013,
+      "delta_pr_auc": -0.0035,
+      "roc_auc": 0.7398,
+      "delta_roc_auc": -0.0036
+    },
+    {
+      "ablation": "Minus yield_momentum",
+      "pr_auc": 0.3887,
+      "delta_pr_auc": -0.0161,
+      "roc_auc": 0.7278,
+      "delta_roc_auc": -0.0155
+    },
+    {
+      "ablation": "Minus drought_stress_index",
+      "pr_auc": 0.4056,
+      "delta_pr_auc": 0.0007,
+      "roc_auc": 0.7461,
+      "delta_roc_auc": 0.0027
+    },
+    {
+      "ablation": "Minus dry_spell_intensity",
+      "pr_auc": 0.4078,
+      "delta_pr_auc": 0.003,
+      "roc_auc": 0.7443,
+      "delta_roc_auc": 0.001
+    },
+    {
+      "ablation": "Minus Crop Indicators",
+      "pr_auc": 0.4069,
+      "delta_pr_auc": 0.0021,
+      "roc_auc": 0.7445,
+      "delta_roc_auc": 0.0012
+    },
+    {
+      "ablation": "Agro-climatic only (No yield history)",
+      "pr_auc": 0.2177,
+      "delta_pr_auc": -0.1871,
+      "roc_auc": 0.5172,
+      "delta_roc_auc": -0.2262
+    },
+    {
+      "ablation": "Yield history only (No weather/drought)",
+      "pr_auc": 0.407,
+      "delta_pr_auc": 0.0021,
+      "roc_auc": 0.7446,
+      "delta_roc_auc": 0.0012
+    }
+  ],
+  "structured_modality_missingness": [
+    {
+      "modality_condition": "All Modalities Available (Complete)",
+      "pr_auc": 0.4115,
+      "roc_auc": 0.7429,
+      "brier": 0.1568,
+      "conformal_coverage": 0.9469,
+      "avg_prediction_set_size": 1.76
+    },
+    {
+      "modality_condition": "Weather Modality Absent (Drought + Dry Spell)",
+      "pr_auc": 0.4097,
+      "roc_auc": 0.7299,
+      "brier": 0.1576,
+      "conformal_coverage": 0.9385,
+      "avg_prediction_set_size": 1.77
+    },
+    {
+      "modality_condition": "Historical Yield Modality Absent",
+      "pr_auc": 0.2233,
+      "roc_auc": 0.517,
+      "brier": 0.1716,
+      "conformal_coverage": 1.0,
+      "avg_prediction_set_size": 2.0
+    },
+    {
+      "modality_condition": "Only Crop Category Known (Zero Dynamic Inputs)",
+      "pr_auc": 0.2248,
+      "roc_auc": 0.5112,
+      "brier": 0.1715,
+      "conformal_coverage": 1.0,
+      "avg_prediction_set_size": 2.0
+    }
+  ],
+  "expected_calibration_error": 0.0612
+}

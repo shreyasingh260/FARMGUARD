@@ -1,0 +1,60 @@
+{
+  "feature_schema": {
+    "features": [
+      {
+        "name": "rainfall_mm",
+        "dtype": "float",
+        "min": 0.0,
+        "max": 300.0
+      },
+      {
+        "name": "elevation_meters",
+        "dtype": "float",
+        "min": -20.0,
+        "max": 1000.0
+      },
+      {
+        "name": "drainage_code",
+        "dtype": "int",
+        "min": 0,
+        "max": 2
+      }
+    ],
+    "target": {
+      "name": "risk_category",
+      "classes": [
+        "Low",
+        "Moderate",
+        "High"
+      ],
+      "encoding": {
+        "Low": 0,
+        "Moderate": 1,
+        "High": 2
+      }
+    },
+    "drainage_encoding": {
+      "GOOD": 0,
+      "AVERAGE": 1,
+      "POOR": 2
+    }
+  },
+  "model_metadata": {
+    "model_type": "RandomForestClassifier",
+    "demo_mode": false,
+    "model_source": "ML_SERVICE \u00b7 RandomForestClassifier (trained on FarmGuard dataset)",
+    "description": "Ensemble Random Forest classifier trained on the unified FarmGuard agricultural dataset. Features include 24h precipitation, elevation proxy, and drainage condition. Outputs calibrated class probabilities and susceptibility categories.",
+    "feature_schema_version": "2.0",
+    "training_samples": 3500,
+    "test_samples": 749,
+    "test_accuracy": 0.7931,
+    "test_f1_weighted": 0.7872,
+    "test_roc_auc_ovr": 0.9065,
+    "feature_importances": {
+      "rainfall_mm": 0.5089,
+      "elevation_meters": 0.2494,
+      "drainage_code": 0.2417
+    },
+    "data_source": "farmguard_unified_dataset.csv (FarmGuard-Synthetic-v1)"
+  }
+}

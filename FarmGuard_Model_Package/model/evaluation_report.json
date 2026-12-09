@@ -1,0 +1,257 @@
+{
+  "metadata": {
+    "dataset_path": "C:\\Users\\shrey\\Downloads\\project-antigravity\\project-antigravity\\farmguard_unified_dataset.csv",
+    "total_records": 5000,
+    "provenance_status": "SYNTHETIC_MOCK",
+    "source_dataset": "FarmGuard-Synthetic-v1",
+    "random_state": 42
+  },
+  "models": {
+    "flood_risk_core": {
+      "algorithm": "PureRandomForestClassifier (40 trees, max_depth=8)",
+      "features": [
+        "rainfall_mm",
+        "elevation_meters",
+        "drainage_code"
+      ],
+      "baseline_dummy_accuracy": 0.4392523364485981,
+      "baseline_gaussian_nb_accuracy": 0.7062750333778371,
+      "test_metrics": {
+        "accuracy": 0.7931,
+        "weighted_precision": 0.7899,
+        "weighted_recall": 0.7931,
+        "weighted_f1": 0.7872,
+        "macro_f1": 0.744,
+        "roc_auc_ovr": 0.9065,
+        "per_class": {
+          "Low": {
+            "precision": 0.832,
+            "recall": 0.9186,
+            "f1": 0.8731,
+            "support": 442
+          },
+          "Moderate": {
+            "precision": 0.6812,
+            "recall": 0.6157,
+            "f1": 0.6468,
+            "support": 229
+          },
+          "High": {
+            "precision": 0.8704,
+            "recall": 0.6026,
+            "f1": 0.7121,
+            "support": 78
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Low",
+            "Moderate",
+            "High"
+          ],
+          "matrix": [
+            [
+              406,
+              36,
+              0
+            ],
+            [
+              81,
+              141,
+              7
+            ],
+            [
+              1,
+              30,
+              47
+            ]
+          ]
+        }
+      },
+      "feature_importances": {
+        "rainfall_mm": 0.5089,
+        "elevation_meters": 0.2494,
+        "drainage_code": 0.2417
+      }
+    },
+    "flood_risk_multifeature": {
+      "algorithm": "PureRandomForestClassifier (45 trees, max_depth=9)",
+      "test_metrics": {
+        "accuracy": 0.8945,
+        "weighted_precision": 0.894,
+        "weighted_recall": 0.8945,
+        "weighted_f1": 0.8923,
+        "macro_f1": 0.8614,
+        "roc_auc_ovr": 0.972,
+        "per_class": {
+          "Low": {
+            "precision": 0.9128,
+            "recall": 0.9706,
+            "f1": 0.9408,
+            "support": 442
+          },
+          "Moderate": {
+            "precision": 0.844,
+            "recall": 0.8035,
+            "f1": 0.8233,
+            "support": 229
+          },
+          "High": {
+            "precision": 0.9344,
+            "recall": 0.7308,
+            "f1": 0.8201,
+            "support": 78
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Low",
+            "Moderate",
+            "High"
+          ],
+          "matrix": [
+            [
+              429,
+              13,
+              0
+            ],
+            [
+              41,
+              184,
+              4
+            ],
+            [
+              0,
+              21,
+              57
+            ]
+          ]
+        }
+      }
+    },
+    "crop_damage_risk": {
+      "algorithm": "PureRandomForestClassifier (35 trees, max_depth=8)",
+      "test_metrics": {
+        "accuracy": 0.9747,
+        "weighted_precision": 0.9728,
+        "weighted_recall": 0.9747,
+        "weighted_f1": 0.9726,
+        "macro_f1": 0.8507,
+        "roc_auc_ovr": 0.9876,
+        "per_class": {
+          "Low": {
+            "precision": 0.9982,
+            "recall": 0.991,
+            "f1": 0.9946,
+            "support": 558
+          },
+          "Moderate": {
+            "precision": 0.7368,
+            "recall": 0.5,
+            "f1": 0.5957,
+            "support": 28
+          },
+          "High": {
+            "precision": 0.9266,
+            "recall": 1.0,
+            "f1": 0.9619,
+            "support": 164
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Low",
+            "Moderate",
+            "High"
+          ],
+          "matrix": [
+            [
+              553,
+              5,
+              0
+            ],
+            [
+              1,
+              14,
+              13
+            ],
+            [
+              0,
+              0,
+              164
+            ]
+          ]
+        }
+      }
+    },
+    "yield_loss_regression": {
+      "algorithm": "PureRandomForestRegressor (30 trees, max_depth=7)",
+      "dummy_baseline_mae": 19.106065904761905,
+      "test_metrics": {
+        "mae": 2.9,
+        "rmse": 4.16,
+        "r2": 0.9663
+      }
+    },
+    "crop_disease_risk": {
+      "algorithm": "PureRandomForestClassifier (35 trees, max_depth=8)",
+      "test_metrics": {
+        "accuracy": 0.868,
+        "weighted_precision": 0.8733,
+        "weighted_recall": 0.868,
+        "weighted_f1": 0.8703,
+        "macro_f1": 0.7734,
+        "roc_auc_ovr": 0.9698,
+        "per_class": {
+          "Low": {
+            "precision": 0.9695,
+            "recall": 0.9426,
+            "f1": 0.9558,
+            "support": 505
+          },
+          "Moderate": {
+            "precision": 0.6889,
+            "recall": 0.7425,
+            "f1": 0.7147,
+            "support": 167
+          },
+          "High": {
+            "precision": 0.6456,
+            "recall": 0.6538,
+            "f1": 0.6497,
+            "support": 78
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Low",
+            "Moderate",
+            "High"
+          ],
+          "matrix": [
+            [
+              476,
+              29,
+              0
+            ],
+            [
+              15,
+              124,
+              28
+            ],
+            [
+              0,
+              27,
+              51
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Dataset is labeled SYNTHETIC_MOCK (FarmGuard-Synthetic-v1) modeling Indian agricultural terrain.",
+    "Tabular models learn genuine statistical boundaries but require field calibration for operational use.",
+    "No leaf image dataset is stored in the workspace; tabular disease model trained instead."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "architecture": "MobileNetV2 (1.0x width multiplier)",
+  "pretrained_backbone": "ImageNet1K_V1",
+  "epochs": 10,
+  "batch_size": 32,
+  "learning_rate_backbone": 0.0001,
+  "learning_rate_classifier": 0.001,
+  "optimizer": "AdamW (weight_decay=1e-4)",
+  "scheduler": "CosineAnnealingLR",
+  "early_stopping_patience": 3,
+  "random_seed": 42,
+  "export_targets": [
+    "plantvillage_mobilenetv2_trained.pt",
+    "plantvillage_mobilenetv2.safetensors"
+  ]
+}

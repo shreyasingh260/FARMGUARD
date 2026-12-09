@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Relational Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: farmguard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: farmguard
+      POSTGRES_USER: ${POSTGRES_USER:-${FARMGUARD_DB_USERNAME:-farmguard}}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-${FARMGUARD_DB_PASSWORD:?Set FARMGUARD_DB_PASSWORD in the project .env file}}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d farmguard"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. FastAPI Machine Learning Inference Microservice
+  ml-service:
+    build:
+      context: ./ml_service
+      dockerfile: Dockerfile
+    container_name: farmguard-ml-service
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # 3. Spring Boot Core Application Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: farmguard-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/farmguard
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER:-${FARMGUARD_DB_USERNAME:-farmguard}}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD:-${FARMGUARD_DB_PASSWORD:?Set FARMGUARD_DB_PASSWORD in the project .env file}}
+      - FARMGUARD_ML_SERVICE_URL=http://ml-service:8000
+      - FARMGUARD_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://localhost
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # 4. Vite React Web Dashboard
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: farmguard-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+      - ml-service
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:
+    driver: local

@@ -1,0 +1,72 @@
+# Environment files and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account.json
+secrets/
+private/
+.npmrc
+.pypirc
+
+# Java / Spring Boot
+backend/target/
+.gradle/
+build/
+*.class
+*.jar
+*.war
+!backend/.mvn/wrapper/maven-wrapper.jar
+*.log
+backend/data/
+*.mv.db
+*.trace.db
+
+# React / Vite / Node
+node_modules/
+dist/
+.vite/
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python / ML
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+mlruns/
+wandb/
+runs/
+*.tmp
+*.cache
+
+# Local experiment outputs; source scripts and reports remain visible
+scratch/*.png
+scratch/*.pdf
+
+# Operating systems
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors (keep shared project settings)
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+*.swp
+*.swo

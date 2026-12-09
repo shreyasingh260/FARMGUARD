@@ -1,0 +1,553 @@
+{
+  "timestamp": "2026-11-16T15:12:55.897497+00:00",
+  "dataset": "farmguard_master_v2.csv",
+  "provenance": "OFFICIAL_EMPIRICAL_RECORD",
+  "missingness_4_method_comparison": [
+    {
+      "missing_rate_pct": 0,
+      "method": "Method A (Standard Imputation)",
+      "pr_auc": 0.4167,
+      "roc_auc": 0.7473,
+      "brier": 0.157,
+      "ece": 0.066,
+      "conformal_coverage": 0.7935,
+      "avg_set_size": 1.02
+    },
+    {
+      "missing_rate_pct": 0,
+      "method": "Method B (Imputation + Indicators)",
+      "pr_auc": 0.3779,
+      "roc_auc": 0.7259,
+      "brier": 0.1562,
+      "ece": 0.0501,
+      "conformal_coverage": 0.8296,
+      "avg_set_size": 1.12
+    },
+    {
+      "missing_rate_pct": 0,
+      "method": "Method C (Modality Dropout)",
+      "pr_auc": 0.4102,
+      "roc_auc": 0.7409,
+      "brier": 0.1525,
+      "ece": 0.0491,
+      "conformal_coverage": 0.81,
+      "avg_set_size": 1.06
+    },
+    {
+      "missing_rate_pct": 0,
+      "method": "Method D (Gated Fusion)",
+      "pr_auc": 0.388,
+      "roc_auc": 0.7212,
+      "brier": 0.163,
+      "ece": 0.0662,
+      "conformal_coverage": 0.7868,
+      "avg_set_size": 1.01
+    },
+    {
+      "missing_rate_pct": 10,
+      "method": "Method A (Standard Imputation)",
+      "pr_auc": 0.3992,
+      "roc_auc": 0.7284,
+      "brier": 0.1585,
+      "ece": 0.0564,
+      "conformal_coverage": 0.7938,
+      "avg_set_size": 1.02
+    },
+    {
+      "missing_rate_pct": 10,
+      "method": "Method B (Imputation + Indicators)",
+      "pr_auc": 0.368,
+      "roc_auc": 0.7108,
+      "brier": 0.1582,
+      "ece": 0.0463,
+      "conformal_coverage": 0.8318,
+      "avg_set_size": 1.12
+    },
+    {
+      "missing_rate_pct": 10,
+      "method": "Method C (Modality Dropout)",
+      "pr_auc": 0.4058,
+      "roc_auc": 0.7319,
+      "brier": 0.1538,
+      "ece": 0.0492,
+      "conformal_coverage": 0.8075,
+      "avg_set_size": 1.05
+    },
+    {
+      "missing_rate_pct": 10,
+      "method": "Method D (Gated Fusion)",
+      "pr_auc": 0.374,
+      "roc_auc": 0.6995,
+      "brier": 0.1637,
+      "ece": 0.0572,
+      "conformal_coverage": 0.7873,
+      "avg_set_size": 1.01
+    },
+    {
+      "missing_rate_pct": 20,
+      "method": "Method A (Standard Imputation)",
+      "pr_auc": 0.3876,
+      "roc_auc": 0.7072,
+      "brier": 0.1599,
+      "ece": 0.057,
+      "conformal_coverage": 0.7935,
+      "avg_set_size": 1.02
+    },
+    {
+      "missing_rate_pct": 20,
+      "method": "Method B (Imputation + Indicators)",
+      "pr_auc": 0.3421,
+      "roc_auc": 0.6898,
+      "brier": 0.1617,
+      "ece": 0.0503,
+      "conformal_coverage": 0.8296,
+      "avg_set_size": 1.14
+    },
+    {
+      "missing_rate_pct": 20,
+      "method": "Method C (Modality Dropout)",
+      "pr_auc": 0.3919,
+      "roc_auc": 0.722,
+      "brier": 0.1554,
+      "ece": 0.0413,
+      "conformal_coverage": 0.8051,
+      "avg_set_size": 1.05
+    },
+    {
+      "missing_rate_pct": 20,
+      "method": "Method D (Gated Fusion)",
+      "pr_auc": 0.3474,
+      "roc_auc": 0.6632,
+      "brier": 0.1653,
+      "ece": 0.0457,
+      "conformal_coverage": 0.7857,
+      "avg_set_size": 1.01
+    },
+    {
+      "missing_rate_pct": 30,
+      "method": "Method A (Standard Imputation)",
+      "pr_auc": 0.3724,
+      "roc_auc": 0.6839,
+      "brier": 0.1611,
+      "ece": 0.0442,
+      "conformal_coverage": 0.7943,
+      "avg_set_size": 1.02
+    },
+    {
+      "missing_rate_pct": 30,
+      "method": "Method B (Imputation + Indicators)",
+      "pr_auc": 0.3521,
+      "roc_auc": 0.6737,
+      "brier": 0.1631,
+      "ece": 0.0541,
+      "conformal_coverage": 0.8361,
+      "avg_set_size": 1.14
+    },
+    {
+      "missing_rate_pct": 30,
+      "method": "Method C (Modality Dropout)",
+      "pr_auc": 0.3848,
+      "roc_auc": 0.6984,
+      "brier": 0.1577,
+      "ece": 0.042,
+      "conformal_coverage": 0.8022,
+      "avg_set_size": 1.04
+    },
+    {
+      "missing_rate_pct": 30,
+      "method": "Method D (Gated Fusion)",
+      "pr_auc": 0.343,
+      "roc_auc": 0.656,
+      "brier": 0.1651,
+      "ece": 0.0422,
+      "conformal_coverage": 0.7871,
+      "avg_set_size": 1.01
+    },
+    {
+      "missing_rate_pct": 50,
+      "method": "Method A (Standard Imputation)",
+      "pr_auc": 0.3208,
+      "roc_auc": 0.6377,
+      "brier": 0.1655,
+      "ece": 0.0277,
+      "conformal_coverage": 0.7881,
+      "avg_set_size": 1.02
+    },
+    {
+      "missing_rate_pct": 50,
+      "method": "Method B (Imputation + Indicators)",
+      "pr_auc": 0.2946,
+      "roc_auc": 0.6101,
+      "brier": 0.1716,
+      "ece": 0.0584,
+      "conformal_coverage": 0.8205,
+      "avg_set_size": 1.12
+    },
+    {
+      "missing_rate_pct": 50,
+      "method": "Method C (Modality Dropout)",
+      "pr_auc": 0.3373,
+      "roc_auc": 0.6571,
+      "brier": 0.1623,
+      "ece": 0.023,
+      "conformal_coverage": 0.7914,
+      "avg_set_size": 1.02
+    },
+    {
+      "missing_rate_pct": 50,
+      "method": "Method D (Gated Fusion)",
+      "pr_auc": 0.2884,
+      "roc_auc": 0.5936,
+      "brier": 0.1692,
+      "ece": 0.0265,
+      "conformal_coverage": 0.7863,
+      "avg_set_size": 1.01
+    }
+  ],
+  "random_forest_tuning_grid": [
+    {
+      "max_depth": 4,
+      "class_weight": "None",
+      "uncalibrated_pr_auc": 0.4228,
+      "platt_calibrated_pr_auc": 0.4228,
+      "isotonic_calibrated_pr_auc": 0.4174,
+      "uncalibrated_brier": 0.1538,
+      "platt_brier": 0.1498,
+      "isotonic_brier": 0.147
+    },
+    {
+      "max_depth": 4,
+      "class_weight": "balanced",
+      "uncalibrated_pr_auc": 0.4025,
+      "platt_calibrated_pr_auc": 0.4025,
+      "isotonic_calibrated_pr_auc": 0.4051,
+      "uncalibrated_brier": 0.2351,
+      "platt_brier": 0.1501,
+      "isotonic_brier": 0.1475
+    },
+    {
+      "max_depth": 4,
+      "class_weight": "balanced_subsample",
+      "uncalibrated_pr_auc": 0.418,
+      "platt_calibrated_pr_auc": 0.418,
+      "isotonic_calibrated_pr_auc": 0.4102,
+      "uncalibrated_brier": 0.2337,
+      "platt_brier": 0.1495,
+      "isotonic_brier": 0.1468
+    },
+    {
+      "max_depth": 6,
+      "class_weight": "None",
+      "uncalibrated_pr_auc": 0.4188,
+      "platt_calibrated_pr_auc": 0.4188,
+      "isotonic_calibrated_pr_auc": 0.4159,
+      "uncalibrated_brier": 0.1521,
+      "platt_brier": 0.1501,
+      "isotonic_brier": 0.1477
+    },
+    {
+      "max_depth": 6,
+      "class_weight": "balanced",
+      "uncalibrated_pr_auc": 0.4051,
+      "platt_calibrated_pr_auc": 0.4051,
+      "isotonic_calibrated_pr_auc": 0.4011,
+      "uncalibrated_brier": 0.2329,
+      "platt_brier": 0.1506,
+      "isotonic_brier": 0.1488
+    },
+    {
+      "max_depth": 6,
+      "class_weight": "balanced_subsample",
+      "uncalibrated_pr_auc": 0.4106,
+      "platt_calibrated_pr_auc": 0.4106,
+      "isotonic_calibrated_pr_auc": 0.4081,
+      "uncalibrated_brier": 0.2299,
+      "platt_brier": 0.1504,
+      "isotonic_brier": 0.1486
+    },
+    {
+      "max_depth": 8,
+      "class_weight": "None",
+      "uncalibrated_pr_auc": 0.4194,
+      "platt_calibrated_pr_auc": 0.4194,
+      "isotonic_calibrated_pr_auc": 0.4138,
+      "uncalibrated_brier": 0.1519,
+      "platt_brier": 0.151,
+      "isotonic_brier": 0.1484
+    },
+    {
+      "max_depth": 8,
+      "class_weight": "balanced",
+      "uncalibrated_pr_auc": 0.4017,
+      "platt_calibrated_pr_auc": 0.4017,
+      "isotonic_calibrated_pr_auc": 0.3981,
+      "uncalibrated_brier": 0.2291,
+      "platt_brier": 0.1517,
+      "isotonic_brier": 0.1496
+    },
+    {
+      "max_depth": 8,
+      "class_weight": "balanced_subsample",
+      "uncalibrated_pr_auc": 0.3961,
+      "platt_calibrated_pr_auc": 0.3961,
+      "isotonic_calibrated_pr_auc": 0.3944,
+      "uncalibrated_brier": 0.223,
+      "platt_brier": 0.152,
+      "isotonic_brier": 0.1505
+    }
+  ],
+  "crop_wise_evaluation": {
+    "Maize": {
+      "samples": 1246,
+      "positive_count": 271,
+      "base_rate": 0.2175,
+      "pr_auc": 0.4584,
+      "roc_auc": 0.7781,
+      "brier": 0.1509,
+      "conformal_coverage": 0.8178,
+      "avg_set_size": 1.06
+    },
+    "Rice": {
+      "samples": 1117,
+      "positive_count": 264,
+      "base_rate": 0.2363,
+      "pr_auc": 0.3741,
+      "roc_auc": 0.7319,
+      "brier": 0.1685,
+      "conformal_coverage": 0.7654,
+      "avg_set_size": 1.0
+    },
+    "Wheat": {
+      "samples": 1347,
+      "positive_count": 277,
+      "base_rate": 0.2056,
+      "pr_auc": 0.4164,
+      "roc_auc": 0.7238,
+      "brier": 0.1532,
+      "conformal_coverage": 0.7944,
+      "avg_set_size": 1.0
+    }
+  },
+  "season_wise_evaluation": {
+    "Kharif": {
+      "samples": 2363,
+      "positive_count": 535,
+      "base_rate": 0.2264,
+      "pr_auc": 0.428,
+      "roc_auc": 0.7564,
+      "brier": 0.1592,
+      "conformal_coverage": 0.7931,
+      "avg_set_size": 1.03
+    },
+    "Rabi": {
+      "samples": 1347,
+      "positive_count": 277,
+      "base_rate": 0.2056,
+      "pr_auc": 0.4164,
+      "roc_auc": 0.7238,
+      "brier": 0.1532,
+      "conformal_coverage": 0.7944,
+      "avg_set_size": 1.0
+    }
+  },
+  "extreme_event_evaluation": {
+    "definition": "Drought Stress Index > 0 (Prolonged Dry Spell > 14 days and Negative Rain Dev)",
+    "samples": 1005,
+    "positive_count": 191,
+    "base_rate": 0.19,
+    "pr_auc": 0.3542,
+    "roc_auc": 0.7088,
+    "brier": 0.1459,
+    "conformal_coverage": 0.8109,
+    "avg_set_size": 1.0
+  },
+  "leave_district_out_evaluation": [
+    {
+      "district": "Bilaspur",
+      "test_samples": 17,
+      "positives": 5,
+      "pr_auc": 0.6857,
+      "roc_auc": 0.7833
+    },
+    {
+      "district": "Hamirpur",
+      "test_samples": 15,
+      "positives": 2,
+      "pr_auc": 0.45,
+      "roc_auc": 0.8462
+    },
+    {
+      "district": "Ananthapuramu",
+      "test_samples": 9,
+      "positives": 2,
+      "pr_auc": 0.2917,
+      "roc_auc": 0.5
+    },
+    {
+      "district": "Y.S.R. Kadapa",
+      "test_samples": 9,
+      "positives": 5,
+      "pr_auc": 0.8767,
+      "roc_auc": 0.85
+    },
+    {
+      "district": "Kurnool",
+      "test_samples": 9,
+      "positives": 5,
+      "pr_auc": 0.81,
+      "roc_auc": 0.8
+    },
+    {
+      "district": "Changlang",
+      "test_samples": 9,
+      "positives": 6,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0
+    },
+    {
+      "district": "East Siang",
+      "test_samples": 9,
+      "positives": 5,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0
+    },
+    {
+      "district": "Lohit",
+      "test_samples": 9,
+      "positives": 4,
+      "pr_auc": 0.7679,
+      "roc_auc": 0.7
+    },
+    {
+      "district": "Papum Pare",
+      "test_samples": 9,
+      "positives": 8,
+      "pr_auc": 0.9526,
+      "roc_auc": 0.625
+    },
+    {
+      "district": "Tawang",
+      "test_samples": 9,
+      "positives": 2,
+      "pr_auc": 0.8333,
+      "roc_auc": 0.9286
+    },
+    {
+      "district": "Tirap",
+      "test_samples": 9,
+      "positives": 6,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0
+    },
+    {
+      "district": "West Kameng",
+      "test_samples": 9,
+      "positives": 2,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0
+    },
+    {
+      "district": "Chandigarh",
+      "test_samples": 9,
+      "positives": 2,
+      "pr_auc": 0.8333,
+      "roc_auc": 0.9286
+    },
+    {
+      "district": "Bastar",
+      "test_samples": 9,
+      "positives": 3,
+      "pr_auc": 0.6389,
+      "roc_auc": 0.8333
+    },
+    {
+      "district": "Dhamtari",
+      "test_samples": 9,
+      "positives": 3,
+      "pr_auc": 0.4667,
+      "roc_auc": 0.6111
+    },
+    {
+      "district": "Durg",
+      "test_samples": 9,
+      "positives": 1,
+      "pr_auc": 0.1667,
+      "roc_auc": 0.375
+    }
+  ],
+  "shap_linear_attributions": {
+    "absolute_means": {
+      "yield_trend_prior": 0.5797,
+      "yield_prev_year": 0.3448,
+      "yield_momentum": 0.1674,
+      "drought_stress_index": 0.0015,
+      "dry_spell_intensity": 0.0439,
+      "crop_Maize": 0.0283,
+      "crop_Rice": 0.0576,
+      "crop_Wheat": 0.0305
+    },
+    "signed_means": {
+      "yield_trend_prior": 0.2625,
+      "yield_prev_year": -0.138,
+      "yield_momentum": 0.0196,
+      "drought_stress_index": -0.0003,
+      "dry_spell_intensity": 0.0065,
+      "crop_Maize": -0.0012,
+      "crop_Rice": -0.0022,
+      "crop_Wheat": 0.0001
+    }
+  },
+  "five_seed_reproducibility": {
+    "runs": [
+      {
+        "seed": 42,
+        "pr_auc": 0.41672883895811436,
+        "roc_auc": 0.7472679476588237,
+        "brier": 0.15701212418373262,
+        "ece": 0.06600751538795531
+      },
+      {
+        "seed": 100,
+        "pr_auc": 0.421456866902074,
+        "roc_auc": 0.7477077787636792,
+        "brier": 0.1567131954015883,
+        "ece": 0.06736304877755143
+      },
+      {
+        "seed": 2024,
+        "pr_auc": 0.42030107594444865,
+        "roc_auc": 0.7490986649532377,
+        "brier": 0.15654134156965122,
+        "ece": 0.06741683062639463
+      },
+      {
+        "seed": 2025,
+        "pr_auc": 0.4218982793518991,
+        "roc_auc": 0.747721802364124,
+        "brier": 0.15664324323022938,
+        "ece": 0.06780120147225785
+      },
+      {
+        "seed": 2026,
+        "pr_auc": 0.4165957975973286,
+        "roc_auc": 0.7471872057168696,
+        "brier": 0.15701940363817515,
+        "ece": 0.06574948013127715
+      }
+    ],
+    "mean_pr_auc": 0.4194,
+    "std_pr_auc": 0.0023,
+    "ci95_pr_auc": [
+      0.4174,
+      0.4214
+    ],
+    "mean_roc_auc": 0.7478,
+    "std_roc_auc": 0.0007,
+    "ci95_roc_auc": [
+      0.7472,
+      0.7484
+    ],
+    "mean_brier": 0.1568,
+    "std_brier": 0.0002
+  }
+}
